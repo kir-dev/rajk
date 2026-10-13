@@ -6,7 +6,7 @@ import {useEffect, useEffectEvent, useState} from "react";
 import {Course, CourseCategory, Group, Person} from "@/payload-types";
 import getCourses from "@/payload-find/getCourses";
 import getCourseCategories from "@/payload-find/getCourseCategories";
-import SzakmaSection, {defaultDistribution} from "@/components/Szakma/FacultyShare";
+import SzakmaSection from "@/components/Szakma/FacultyShare";
 import TeachersSection from "@/components/Szakma/TeachersSection";
 import getGroupMembers from "@/payload-find/getGroups";
 import Heller from "@/components/Szakma/Heller";
@@ -63,10 +63,7 @@ export default function SzakmaPage() {
 
     return (
         <main className="min-h-screen flex flex-col py-20 bg-bezs text-black mx-4 md:mx-20">
-            <SzakmaSection
-                title="Kurzusrendszer"
-                distribution={defaultDistribution}
-            />
+            <SzakmaSection title="Kurzusrendszer"/>
             {/* Page wrapper with nice padding and full height */}
             {isMounted ? (
                 <motion.div

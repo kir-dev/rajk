@@ -4,7 +4,6 @@ import Link from "next/link"
 import {ArrowUp, Facebook, Instagram, Youtube, Linkedin} from "lucide-react"
 import {useEffect, useState} from "react"
 import Image from "next/image"
-import WawyBorder from "@/components/WawyBorder";
 import { useLanguage } from "@/components/LanguageProvider";
 import { t } from "@/lib/utils";
 
@@ -39,10 +38,8 @@ export default function Footer() {
     }
     
     return (
-        <footer className = "relative bg-zold text-white w-full">
-            {/* Wavy border */}
-            <WawyBorder direction={"top"} color={"green"} szin={"zold"} backgroundColor={"bg-bezs"}/>
-
+        <>
+        <footer className = "relative bg-zold zigzag-top text-white w-full">
             <div className = "px-6 pt-4 pb-8 w-full">
                 {/* Logo and left column */}
                 <div
@@ -87,18 +84,20 @@ export default function Footer() {
                         <Link target="_blank" href = "https://www.linkedin.com/school/rajk" className = "hover:opacity-80 transition-opacity">
                             <Linkedin size = {28}/>
                         </Link>
-                        {showScrollTop && (
-                            <button
-                                onClick = {scrollToTop}
-                                className = "fixed bottom-8 right-8 bg-white text-rajk-green p-3 rounded-md shadow-md hover:bg-gray-100 transition-all z-50"
-                                aria-label = {t(lang, "Vissza a tetejére", "Scroll to top")}
-                            >
-                                <ArrowUp size = {24}/>
-                            </button>
-                        )}
                     </div>
                 </div>
             </div>
         </footer>
+        {/* A footer clip-path-ja a fixed gombot is levágná, ezért van kívül */}
+        {showScrollTop && (
+            <button
+                onClick = {scrollToTop}
+                className = "fixed bottom-8 right-8 bg-white text-rajk-green p-3 rounded-md shadow-md hover:bg-gray-100 transition-all z-50"
+                aria-label = {t(lang, "Vissza a tetejére", "Scroll to top")}
+            >
+                <ArrowUp size = {24}/>
+            </button>
+        )}
+        </>
     )
 }

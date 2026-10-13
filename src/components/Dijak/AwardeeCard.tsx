@@ -307,15 +307,15 @@ export function AwardeeCard({awardee}: AwardeeCardProps) {
         <>
             <div className="bg-card border border-border rounded-lg overflow-hidden flex flex-col">
                 {/* Header section with portrait and basic info */}
-                <div className="grid md:grid-cols-[300px_1fr] gap-6 p-6 md:p-8">
+                <div className="grid grid-cols-1 md:grid-cols-[300px_1fr] gap-6 p-6 md:p-8">
                     {/* Portrait */}
-                    <div className="relative aspect-square md:aspect-auto">
+                    <div className="relative w-full max-w-[300px]">
                         <Image
                             src={getMediaUrl(awardee.picture)}
                             alt={awardee.name}
                             width={600}
                             height={600}
-                            className="w-[300px] h-[300px] object-cover rounded-lg"
+                            className="w-full aspect-square object-cover rounded-lg"
                         />
                         {awardee.has_nobel && (
                             <div

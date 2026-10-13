@@ -1,11 +1,8 @@
 'use client';
 
 import { useState, useEffect, useRef } from "react";
-import WawyBorder from "@/components/WawyBorder";
 
 interface StatisticsProps {
-    isLast?: boolean;
-    color: "green" | "blue" | "purple" | "cream";
     szin: "zold" | "kek" | "lila" | "bezs";
     title: string;
     data: [[string, number, string], [string, number, string], [string, number, string]];
@@ -93,9 +90,8 @@ export default function Statistics(props: StatisticsProps) {
     }, [props.data]);
 
     return(
-        <div className="relative w-full">
-            <WawyBorder direction={"top"} color={props.color} szin={props.szin}/>
-            <div className={`${bgClass} text-white pt-20 pb-16 w-full`}>
+        <div className={`${bgClass} zigzag-top zigzag-bottom text-white w-full`}>
+            <div className="pt-20 pb-16">
                 {/* Content container with adjusted positioning */}
                 <div className="max-w-6xl mx-auto px-8" ref={statsRef}>
                     {/* Header */}
@@ -144,7 +140,6 @@ export default function Statistics(props: StatisticsProps) {
                     </div>
                 </div>
             </div>
-            {props.isLast ? null : <WawyBorder direction={"bottom"} color={props.color} szin={props.szin}/>}
         </div>
     );
 }

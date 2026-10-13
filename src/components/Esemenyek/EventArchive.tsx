@@ -72,14 +72,10 @@ export default function EventArchive({ initialEvents }: { initialEvents: Event[]
         }
     };
 
-    // Generate years for filter - hardcoded or dynamic?
-    // Since we lazy load, we can't know all years from client data.
-    // We should probably pass available years from server or just list recent years + "Older".
-    // For now, let's generate a reasonable range or just keep it simple (e.g. 2020-2025).
-    // Or better: The user said "querried based on the search conditions".
-    // Let's just list the last 10 years dynamically.
+    // Az évszűrőben csak 2025-től szerepelnek évek
+    const firstYear = 2025;
     const currentYear = new Date().getFullYear();
-    const years = Array.from({ length: 10 }, (_, i) => currentYear - i);
+    const years = Array.from({ length: Math.max(0, currentYear - firstYear + 1) }, (_, i) => currentYear - i);
 
     return (
         <div className="mt-12">

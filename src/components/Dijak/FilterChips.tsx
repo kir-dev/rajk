@@ -52,7 +52,7 @@ export function FilterChips({ years, fields, fieldsEn, institutions, filters, se
                 <select
                     value={filters.year || ""}
                     onChange={(e) => setFilters((f) => ({ ...f, year: e.target.value ? Number(e.target.value) : null }))}
-                    className="bg-secondary text-background px-3 py-1.5 rounded-full text-sm border-0 focus:ring-2 focus:ring-primary cursor-pointer"
+                    className="bg-secondary text-background px-3 py-1.5 rounded-full text-sm border-0 focus:ring-2 focus:ring-primary cursor-pointer max-w-full"
                 >
                     <option value="">{lang === "HU" ? "Minden év" : "All years"}</option>
                     {years.map((year) => (
@@ -86,7 +86,7 @@ export function FilterChips({ years, fields, fieldsEn, institutions, filters, se
                 <select
                     value={filters.field || ""}
                     onChange={(e) => setFilters((f) => ({ ...f, field: e.target.value || null }))}
-                    className="bg-secondary text-background px-3 py-1.5 rounded-full text-sm border-0 focus:ring-2 focus:ring-primary cursor-pointer"
+                    className="bg-secondary text-background px-3 py-1.5 rounded-full text-sm border-0 focus:ring-2 focus:ring-primary cursor-pointer max-w-full"
                 >
                     <option value="">{lang === "HU" ? "Minden terület" : "All fields"}</option>
                     {fields.map((field) => (
@@ -100,7 +100,7 @@ export function FilterChips({ years, fields, fieldsEn, institutions, filters, se
                 <select
                     value={filters.institution || ""}
                     onChange={(e) => setFilters((f) => ({ ...f, institution: e.target.value || null }))}
-                    className="bg-secondary text-background px-3 py-1.5 rounded-full text-sm border-0 focus:ring-2 focus:ring-primary cursor-pointer"
+                    className="bg-secondary text-background px-3 py-1.5 rounded-full text-sm border-0 focus:ring-2 focus:ring-primary cursor-pointer max-w-full"
                 >
                     <option value="">{lang === "HU" ? "Minden intézmény" : "All institutions"}</option>
                     {institutions.map((inst) => (

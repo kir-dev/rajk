@@ -19,7 +19,7 @@ export default function Map() {
 
 
             const map = L.map('map', {
-                attributionControl: false,
+                attributionControl: true,
                 zoomControl: true,
                 dragging: true,
                 scrollWheelZoom: false,
@@ -29,9 +29,11 @@ export default function Map() {
                 closePopupOnClick: false,
             }).setView(rajkCoordinates, 16);
 
-            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-                subdomains: 'abcd',
+            // A Carto csempéi már API-kulcsot kérnek, ezért OSM csempéket használunk
+            map.attributionControl.setPrefix(false);
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 maxZoom: 19,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>',
             }).addTo(map);
 
             const markerHtml = `
@@ -76,32 +78,35 @@ export default function Map() {
             <style>
                 {`
                 #map {
-                    border-radius: 12px;
-                    border: 1px solid rgba(255, 255, 255, 0.1);
-                    overflow: hidden;
-                    filter: brightness(1.2) contrast(1.1);
-                    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-                    transition: all 0.3s ease;
+                    background-color: #FBFBEF;
                 }
-                #map:hover {
-                    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
-                    filter: brightness(1.3) contrast(1.15);
+                /* Az OSM csempék tompított, krémes tónusban, hogy illeszkedjenek a bézs arculathoz. */
+                .leaflet-tile-pane {
+                    filter: saturate(0.35) sepia(0.25) brightness(1.03) contrast(0.92);
                 }
-                .leaflet-control-zoom {
-                    background-color: rgba(10, 10, 10, 0.8) !important;
-                    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+                .leaflet-control-attribution {
+                    background-color: rgba(251, 251, 239, 0.85) !important;
+                    color: rgba(0, 0, 0, 0.6) !important;
+                    font-size: 10px !important;
+                }
+                .leaflet-control-attribution a {
+                    color: #1C9647 !important;
+                }
+                .leaflet-bar.leaflet-control-zoom {
+                    border: 1px solid rgba(28, 150, 71, 0.3) !important;
                     border-radius: 8px !important;
                     overflow: hidden;
-                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+                    box-shadow: 0 4px 12px rgba(28, 150, 71, 0.15) !important;
                 }
                 .leaflet-control-zoom a {
-                    color: #FBFBEF !important;
-                    background-color: transparent !important;
+                    color: #1C9647 !important;
+                    background-color: #FBFBEF !important;
+                    border-color: rgba(28, 150, 71, 0.2) !important;
                     transition: all 0.2s ease;
                 }
                 .leaflet-control-zoom a:hover {
-                    background-color: rgba(28, 150, 71, 0.7) !important;
-                    color: white !important;
+                    background-color: #1C9647 !important;
+                    color: #FBFBEF !important;
                 }
                 .custom-map-pin {
                     animation: pulse 2s infinite;
@@ -113,29 +118,27 @@ export default function Map() {
                     70% { filter: drop-shadow(0 0 8px rgba(28, 150, 71, 0.7)); }
                     100% { filter: drop-shadow(0 0 0 rgba(28, 150, 71, 0)); }
                 }
+                .leaflet-popup-content-wrapper, .leaflet-popup-tip {
+                    background-color: #FBFBEF !important;
+                    border: 1px solid rgba(28, 150, 71, 0.4) !important;
+                    box-shadow: 0 4px 15px rgba(28, 150, 71, 0.2) !important;
+                }
                 .leaflet-popup-content-wrapper {
-                    background-color: rgba(10, 10, 10, 0.9) !important;
-                    border: 1px solid rgba(28, 150, 71, 0.5) !important;
                     border-radius: 10px !important;
-                    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3) !important;
                 }
                 .leaflet-popup-content {
-                    color: #FBFBEF !important;
-                    font-family: var(--font-open-sans), sans-serif;
+                    color: #000 !important;
+                    font-family: inherit;
                     font-size: 14px !important;
-                    margin: 12px 12px !important;
+                    margin: 12px !important;
                     line-height: 1.5;
                 }
                 .leaflet-popup-content strong {
                     color: #1C9647;
                 }
-                .leaflet-popup-tip {
-                    background: rgba(10, 10, 10, 0.9) !important;
-                    border: 1px solid rgba(28, 150, 71, 0.5) !important;
-                }
                 `}
             </style>
-            <div id="map" className="relative" style={{ height: '400px', width: '100%', marginTop: 0}} />
+            <div id="map" className="relative" style={{ height: '100%', width: '100%' }} />
         </>
     );
 }

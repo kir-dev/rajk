@@ -7,7 +7,7 @@ interface MukodesCardProps {
 export default function MukodesCard(props: MukodesCardProps) {
     return (
         <div className="flex flex-col w-full pt-6 p-4 sm:p-8">
-            <div className="text-base sm:text-lg text-justify leading-relaxed">{props.text}</div>
+            <div className="text-base sm:text-lg text-left leading-relaxed">{props.text}</div>
         </div>
     )
 }

@@ -101,7 +101,7 @@ export default async function ApplyPage() {
                                     {t(lang, "Írásbeli", "Written Round")}
                                 </h2>
                             </div>
-                            <p className="text-black font-normal leading-relaxed text-justify">
+                            <p className="text-black font-normal leading-relaxed">
                                 {t(
                                     lang,
                                     "A felvételi első szakasza egy írásbeli, ahol rövidebb -hosszabb szakmai, személyes, kreatív és elgondolkodtató kérdések vannak. A kérdőív április 22-től elérhető ezen az oldalon. Arra kérünk, hogy a kitöltött kérdőívet PDF formátumban küldd el számunkra a rajkfelveteli2026@gmail.com email címre május 13. szerda 19:59-ig!",
