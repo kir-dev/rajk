@@ -1,0 +1,33 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      # A Payload csomagok verziói egymáshoz kötöttek, együtt kell frissíteni őket.
+      payload:
+        patterns:
+          - "payload"
+          - "@payloadcms/*"
+      next-react:
+        patterns:
+          - "next"
+          - "react"
+          - "react-dom"
+          - "@types/react"
+          - "@types/react-dom"
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "docker-compose"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    ignore:
+      # Postgres major frissítés adatmigrációt igényel, azt kézzel csináljuk.
+      - dependency-name: "postgres"
+        update-types: ["version-update:semver-major"]
