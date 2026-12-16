@@ -16,6 +16,8 @@ import { formatHungarianAcademicYear, formatHungarianYear } from "@/utils/hungar
 
 const foundationYear = 1970;
 
+const Map = dynamic(() => import('@/components/LandingPage/Map'), { ssr: false });
+
 // BKK-vonalszínek; a villamosjelzés a valódi táblához hasonlóan sárgán fekete.
 const transitLineColors: Record<string, string> = {
     M2: "bg-red-600 text-white",
@@ -37,7 +39,6 @@ interface LandingPageProps {
 }
 
 export default function LandingPage(props: LandingPageProps) {
-    const Map = dynamic(() => import('@/components/LandingPage/Map'), { ssr: false });
     const rajkMapLink = "https://www.google.com/maps/place/Rajk+Szakkoll%C3%A9gium/@47.566434,19.0794354,323527m/data=!3m1!1e3!4m6!3m5!1s0x4741dc5c16189aab:0xa4ca0fbc0eb330af!8m2!3d47.4924152!4d19.06774!16zL20vMDkyenc3?entry=ttu&g_ep=EgoyMDI1MDYxMS4wIKXMDSoASAFQAw%3D%3D";
     const { lang } = useLanguage();
     const { currentYear, academicYearStart } = props;
