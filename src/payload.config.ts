@@ -98,7 +98,6 @@ export default buildConfig({
     // storage-adapter-placeholder
     stripePlugin({
       stripeSecretKey: process.env.STRIPE_SECRET_KEY!,
-      rest: true,
     }),
     importExportPlugin({
       enabled: true,
