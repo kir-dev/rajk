@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect, useState, useMemo, useEffectEvent} from "react"
+import {useState, useMemo} from "react"
 import cn from "@/utils/concatenate"
 import useIntersectionObserver from "@/hooks/useIntersectionObserver"
 import Image from "next/image";
@@ -22,27 +22,15 @@ export function VertNavbar({ sections }: { sections?: SectionLabelProps[] }) {
   const localSections = useMemo(() => sections ?? defSections, [sections])
 
   const [activeSection, setActiveSection] = useState("")
-  const [activePillStyle, setActivePillStyle] = useState({ transform: "translateY(0px)", opacity: 0 })
   const [isOpen, setIsOpen] = useState(false)
 
   useIntersectionObserver(setActiveSection);
 
-  const onSectionChanged = useEffectEvent((newOpacity: number, newTransform: string) => {
-      setActivePillStyle(prev => {
-          if (prev.transform === newTransform && prev.opacity === newOpacity) return prev
-          return { transform: newTransform, opacity: newOpacity }
-      })
-  })
-
-  useEffect(() => {
-    const activeIndex = localSections.findIndex(s => s.id === activeSection)
-    const newY = activeIndex !== -1 ? activeIndex * 48 : 0
-    const newOpacity = activeIndex !== -1 ? 1 : 0
-    const newTransform = `translateY(${newY}px)`
-
-    // only update state when values actually change to avoid infinite loops
-    onSectionChanged(newOpacity, newTransform);
-  }, [activeSection, localSections])
+  const activeIndex = localSections.findIndex(s => s.id === activeSection)
+  const activePillStyle = {
+    transform: `translateY(${activeIndex !== -1 ? activeIndex * 48 : 0}px)`,
+    opacity: activeIndex !== -1 ? 1 : 0,
+  }
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id)

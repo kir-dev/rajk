@@ -20,6 +20,7 @@ import * as migration_20251214_233315_fix_awards_richtext_data from './20251214_
 import * as migration_20251216_140621_add_new_field_to_awards_and_awardees from './20251216_140621_add_new_field_to_awards_and_awardees';
 import * as migration_20251216_181541 from './20251216_181541';
 import * as migration_20260331_123516_add_recruitment_pictures from './20260331_123516_add_recruitment_pictures';
+import * as migration_20261216_142001_payload_3_96_security_upgrade from './20261216_142001_payload_3_96_security_upgrade';
 
 export const migrations = [
   {
@@ -130,6 +131,11 @@ export const migrations = [
   {
     up: migration_20260331_123516_add_recruitment_pictures.up,
     down: migration_20260331_123516_add_recruitment_pictures.down,
-    name: '20260331_123516_add_recruitment_pictures'
+    name: '20260331_123516_add_recruitment_pictures',
+  },
+  {
+    up: migration_20261216_142001_payload_3_96_security_upgrade.up,
+    down: migration_20261216_142001_payload_3_96_security_upgrade.down,
+    name: '20261216_142001_payload_3_96_security_upgrade'
   },
 ];

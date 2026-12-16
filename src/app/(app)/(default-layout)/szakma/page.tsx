@@ -2,7 +2,7 @@
 
 import { CourseSection } from "@/components/Szakma/CourseSection";
 import { motion } from "framer-motion";
-import {useEffect, useEffectEvent, useState} from "react";
+import {useEffect, useState, useSyncExternalStore} from "react";
 import {Course, CourseCategory, Group, Person} from "@/payload-types";
 import getCourses from "@/payload-find/getCourses";
 import getCourseCategories from "@/payload-find/getCourseCategories";
@@ -11,9 +11,10 @@ import TeachersSection from "@/components/Szakma/TeachersSection";
 import getGroupMembers from "@/payload-find/getGroups";
 import Heller from "@/components/Szakma/Heller";
 
+const subscribeNoop = () => () => {};
 
 export default function SzakmaPage() {
-    const [isMounted, setIsMounted] = useState(false);
+    const isMounted = useSyncExternalStore(subscribeNoop, () => true, () => false);
     const [courses, setCourses] = useState<Course[]>([]);
     const [categories, setCategories] = useState<CourseCategory[]>([]);
     const [teachers, setTeachers] = useState<Group | null>(null);
@@ -47,18 +48,12 @@ export default function SzakmaPage() {
         .filter((item): item is { person: Person; joined_at: string | null } => item !== null);
 
 
-    async function fetchData() {
-        setCourses(await getCourses());
-        setCategories(await getCourseCategories());
-    }
-
-    const onMounted = useEffectEvent(() => {
-        setIsMounted(true);
-        void fetchData();
-    })
-
     useEffect(() => {
-        onMounted();
+        async function fetchData() {
+            setCourses(await getCourses());
+            setCategories(await getCourseCategories());
+        }
+        void fetchData();
     }, []);
 
     return (
