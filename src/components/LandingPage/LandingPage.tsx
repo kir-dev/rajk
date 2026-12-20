@@ -3,27 +3,45 @@
 import VertNavbar from "@/components/VertNavbar";
 import Section from "@/components/Section";
 import {PillarCard} from "@/components/LandingPage/PillarCard";
-import {Calendar, ExternalLink, GraduationCap, Handshake, MapPin, UsersRound} from "lucide-react";
+import {Calendar, ExternalLink, Footprints, GraduationCap, Handshake, MapPin, UsersRound} from "lucide-react";
 import Statistics from "@/components/LandingPage/Statistics";
-import WawyBorder from "@/components/WawyBorder";
 import IconTitle from "@/components/IconTitle";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import {Event} from "@/payload-types";
 import { useLanguage } from "@/components/LanguageProvider";
-import { t } from "@/lib/utils";
+import { cn, t } from "@/lib/utils";
 import MyCarousel from "@/components/MyCarousel";
+import { formatHungarianAcademicYear, formatHungarianYear } from "@/utils/hungarianYear";
+
+const foundationYear = 1970;
+
+const Map = dynamic(() => import('@/components/LandingPage/Map'), { ssr: false });
+
+// BKK-vonalszínek; a villamosjelzés a valódi táblához hasonlóan sárgán fekete.
+const transitLineColors: Record<string, string> = {
+    M2: "bg-red-600 text-white",
+    M3: "bg-blue-900 text-white",
+    M4: "bg-green-700 text-white",
+    "4-6": "bg-yellow-400 text-black",
+};
+
+const transitStops = [
+    { lines: ["M3", "M4"], name: "Kálvin tér", minutes: 10 },
+    { lines: ["M4", "4-6"], name: "Rákóczi tér", minutes: 5 },
+    { lines: ["M2"], name: "Astoria", minutes: 10 },
+];
 
 interface LandingPageProps {
     data: Event[]
+    currentYear: number
+    academicYearStart: number
 }
 
 export default function LandingPage(props: LandingPageProps) {
-    const Map = dynamic(() => import('@/components/LandingPage/Map'), { ssr: false });
     const rajkMapLink = "https://www.google.com/maps/place/Rajk+Szakkoll%C3%A9gium/@47.566434,19.0794354,323527m/data=!3m1!1e3!4m6!3m5!1s0x4741dc5c16189aab:0xa4ca0fbc0eb330af!8m2!3d47.4924152!4d19.06774!16zL20vMDkyenc3?entry=ttu&g_ep=EgoyMDI1MDYxMS4wIKXMDSoASAFQAw%3D%3D";
-    const thisYear = new Date().getFullYear();
-    const lastYear = thisYear - 1;
     const { lang } = useLanguage();
+    const { currentYear, academicYearStart } = props;
 
     return (
         <div className="min-h-screen min-w-full flex flex-col pb-40 bg-bezs">
@@ -57,12 +75,12 @@ export default function LandingPage(props: LandingPageProps) {
                                 href={lang === "HU" ? "/rolunk/kozosseg" : "/about/community"}
                                 imageSrc={"/Mainpage_kozosseg.jpg"}
                             />
-                            <Statistics isLast={false} color={"purple"} szin={"lila"} title={t(lang, "Közösség", "Community")}
+                            <Statistics szin={"lila"} title={t(lang, "Közösség", "Community")}
                                 data={
                                     [
-                                        [t(lang, "Az alapítás számítva ", "Since foundation "), 55, t(lang, " évnyi csodálatos közös emlék", " years of wonderful shared memories")],
-                                        [t(lang, "1970-től mostanáig ", "From 1970 to today "), 904, t(lang, " kiosztott alumni plakett", " awarded alumni plaques")],
-                                        [t(lang, "A 2025/2026-os tanévben ", "In the 2025/2026 academic year "), 95, t(lang, " jelenlegi szakkollégista", " current student members")]
+                                        [t(lang, "Az alapítástól számítva ", "Since foundation "), currentYear - foundationYear, t(lang, " évnyi csodálatos közös emlék", " years of wonderful shared memories")],
+                                        [t(lang, `${formatHungarianYear(foundationYear, "from")} mostanáig`, `From ${foundationYear} to today`), 916, t(lang, " kiosztott alumni plakett", " awarded alumni plaques")],
+                                        [t(lang, formatHungarianAcademicYear(academicYearStart), `In the ${academicYearStart}/${academicYearStart + 1} academic year`), 97, t(lang, " jelenlegi szakkollégista", " current student members")]
                                     ]
                                 }
                             />
@@ -82,12 +100,12 @@ export default function LandingPage(props: LandingPageProps) {
                                 href={lang === "HU" ? "/szakma" : "/academics"}
                                 imageSrc={"/Mainpage_szakma.jpg"}
                             />
-                            <Statistics isLast={false} color={"blue"} szin={"kek"} title={t(lang, "Szakma", "Academics")}
+                            <Statistics szin={"kek"} title={t(lang, "Szakma", "Academics")}
                                 data={
                                     [
-                                        [t(lang, `${lastYear}/${thisYear}-ös tanévben`, `${lastYear}/${thisYear} academic year`), 48, t(lang, "kurzus", "courses")],
+                                        [t(lang, formatHungarianAcademicYear(academicYearStart), `In the ${academicYearStart}/${academicYearStart + 1} academic year`), 53, t(lang, "kurzus", "courses")],
                                         [t(lang, "Az elmúlt 5 évben", "In the past 5 years"), 156, t(lang, "leadott TDK", "TDK submissions")],
-                                        [t(lang, `${thisYear}-ben`, `in ${thisYear}`), 17, t(lang, "OTDK helyezés", "OTDK placements")]
+                                        [t(lang, formatHungarianYear(currentYear, "in"), `In ${currentYear}`), 17, t(lang, "OTDK helyezés", "OTDK placements")]
                                     ]
                                 }
                             />
@@ -107,10 +125,10 @@ export default function LandingPage(props: LandingPageProps) {
                                 href={"https://szabokalmanprogram.hu/"}
                                 imageSrc={"/Mainpage_Tarsifel.jpg"}
                             />
-                            <Statistics isLast={true} color={"green"} szin={"zold"} title={t(lang, "Társadalmi felelősségvállalás", "Social Responsibility")}
+                            <Statistics szin={"zold"} title={t(lang, "Társadalmi felelősségvállalás", "Social Responsibility")}
                                 data={
                                     [
-                                        [t(lang, "15 év alatt ", "Over 15 years, "), 123, t(lang, " Szabó Kálmán Tehetségprogram ösztöndíjas", " Szabó Kálmán Talent Program scholarship recipients")],
+                                        [t(lang, "15 év alatt ", "Over 15 years, "), 158, t(lang, " Szabó Kálmán Tehetségprogram ösztöndíjas", " Szabó Kálmán Talent Program scholarship recipients")],
                                         [t(lang, "Az elmúlt években", "In recent years"), 4, t(lang, " Társadalmi Felelősségvállalás Projekt", " Social Responsibility projects")],
                                         [t(lang, "Anyagi helyzet alapján", "Based on financial situation"), 4, t(lang, " választható kollégiumi-díj sáv\n", " college fee bands\n")]
                                     ]
@@ -119,7 +137,6 @@ export default function LandingPage(props: LandingPageProps) {
                         </div>
                     </Section>
                 </div>
-                <WawyBorder direction={"bottom"} color={"green"} szin={"zold"} />
             </div>
             <Section id={"events"} title={t(lang, "Események", "Events")}>
                 <div className="w-full flex flex-col items-center justify-center">
@@ -168,19 +185,23 @@ export default function LandingPage(props: LandingPageProps) {
                                 </div>
                                 <div className="flex flex-col space-y-2">
                                     <h4 className="text-base sm:text-lg font-semibold text-rajk-green">{t(lang, "Megközelítés", "Getting there")}</h4>
-                                    <ul className="space-y-1">
-                                        <li className="flex items-center gap-2">
-                                            <span className="inline-block w-9 h-9 p-1 rounded-full bg-blue-900 text-white text-center font-bold">M3</span>
-                                            <span>{t(lang, "Kálvin tér (5 perc séta)", "Kálvin tér (5 min walk)")}</span>
-                                        </li>
-                                        <li className="flex items-center gap-2">
-                                            <span className="inline-block w-9 h-9 p-1 rounded-full bg-green-700 text-white text-center font-bold">M4</span>
-                                            <span>{t(lang, "Kálvin tér (5 perc séta)", "Kálvin tér (5 min walk)")}</span>
-                                        </li>
-                                        <li className="flex items-center gap-2">
-                                            <span className="inline-block w-9 h-9 p-1 rounded-full bg-yellow-500 text-white text-center font-bold">4-6</span>
-                                            <span>{t(lang, "Rákóczi tér (5 perc séta)", "Rákóczi tér (5 min walk)")}</span>
-                                        </li>
+                                    <ul className="divide-y divide-rajk-green/15">
+                                        {transitStops.map((stop) => (
+                                            <li key={stop.name} className="flex items-center gap-3 py-2.5">
+                                                {/* Fix szélességű oszlop, hogy a megállónevek egy vonalban legyenek. */}
+                                                <div className="flex w-[4.75rem] shrink-0 gap-1">
+                                                    {stop.lines.map((line) => (
+                                                        <span key={line} className={cn("flex h-6 w-9 items-center justify-center rounded-md text-xs font-bold", transitLineColors[line])}>{line}</span>
+                                                    ))}
+                                                </div>
+                                                <span className="flex-1 font-medium">{stop.name}</span>
+                                                <span className="flex shrink-0 items-center gap-1 text-sm opacity-70">
+                                                    <Footprints className="w-4 h-4" aria-hidden="true"/>
+                                                    {stop.minutes} {t(lang, "perc", "min")}
+                                                    <span className="sr-only">{t(lang, "séta", "walk")}</span>
+                                                </span>
+                                            </li>
+                                        ))}
                                     </ul>
                                 </div>
                                 <Link

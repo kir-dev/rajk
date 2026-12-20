@@ -55,7 +55,7 @@ export const CourseSection = (props: {categories: CourseCategory[], courses: Cou
     }
 
     return (
-        <section className="min-h-screen bg-course-background py-8 md:py-16 overflow-hidden">
+        <section className="bg-course-background py-8 md:py-16 overflow-hidden">
             <div className="container mx-auto px-4">
                 {/* Header */}
                 <div className="text-center mb-8 md:mb-12">
@@ -136,7 +136,7 @@ export const CourseSection = (props: {categories: CourseCategory[], courses: Cou
                                         onClick={() => setSelectedCategory('all')}
                                     >
                                         <span className={`w-3 h-3 rounded-full bg-kek`}></span>
-                                        All Courses
+                                        Összes kurzus
                                     </button>
                                     {categories.map(category => (
                                         <button

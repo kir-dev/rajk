@@ -16,10 +16,13 @@ const openSans = Open_Sans({
 
 
 export const metadata: Metadata = {
-    title: "Rajk",
+    title: "Rajk Szakkollégium",
     description: "Rajk Szakkollégium",
     icons: {
-        icon: "/favicon.ico",
+        icon: [
+            { url: "/favicon.ico", sizes: "32x32" },
+            { url: "/icon.svg", type: "image/svg+xml" },
+        ],
     },
 };
 

@@ -27,13 +27,13 @@ export default function AwardAboutSection({ award } : AwardAboutSectionProps) {
                 {/* Award Description */}
                 <div className="bg-card border border-border rounded-lg p-8 md:p-12 mb-16">
                     <h2 className="text-3xl md:text-4xl font-bold text-background mb-4">{t(lang, "A díjról", "About the Award")}</h2>
-                    <RichText data={lang == "HU" ? award.about : award.about_en} className="text-md text-background leading-relaxed" />
+                    <RichText data={lang == "HU" ? award.about : award.about_en} className="text-md text-background leading-relaxed max-md:[&_p]:text-left!" />
                 </div>
 
                 {/* About the Program */}
                 <div className="bg-card border border-border rounded-lg p-8 md:p-12 mb-16">
                     <h2 className="text-3xl md:text-4xl font-bold text-background mb-4">{t(lang, "A programról", "About the Program")}</h2>
-                    <RichText data={aboutTheProgramStr} className="text-md text-background leading-relaxed" />
+                    <RichText data={aboutTheProgramStr} className="text-md text-background leading-relaxed max-md:[&_p]:text-left!" />
                 </div>
 
                 {/* Stats Grid */}

@@ -210,7 +210,7 @@ export function Community(props: CommunityProps) {
 
     return (
         <CommunityParallaxAccordion
-            heroImage={{ src: "/9.jpg", alt: "Közösség" }}
+            heroImage={{ src: "/kozosseg-csoportkep.jpg", alt: "Közösség" }}
             sections={sections}
             carousel={carousel}
         />

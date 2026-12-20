@@ -8,6 +8,7 @@ import {BiSolidLeftArrow, BiSolidRightArrow} from "react-icons/bi";
 import Image from "next/image";
 import {CommunityPicture, Event, RecruitmentPicture} from "@/payload-types";
 import {isMedia} from "@/utils/isMedia";
+import {cn} from "@/lib/utils";
 
 const NextArrow = (props: { onClick?: () => void }) => {
     const {onClick} = props;
@@ -39,36 +40,6 @@ interface MyCarouselProps {
 }
 
 export function MyCarousel(props: MyCarouselProps) {
-    // Filter and limit data to 3 events when clickable (Events)
-    const getDisplayData = () => {
-        if (!props.clickable) {
-            return props.data; // For community pictures, show all
-        }
-
-        // For events, limit to 3 and prioritize upcoming events
-        const events = props.data as Event[];
-        const today = new Date();
-
-        // Separate future and past events
-        const futureEvents = events.filter(event => new Date(event.date) >= today);
-        const pastEvents = events.filter(event => new Date(event.date) < today);
-
-        // Sort past events in reverse chronological order (most recent first)
-        pastEvents.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-
-        // Take up to 3 future events, fill with past events if needed
-        const displayEvents = [...futureEvents.slice(0, 3)];
-        const remaining = 3 - displayEvents.length;
-
-        if (remaining > 0) {
-            displayEvents.push(...pastEvents.slice(0, remaining));
-        }
-
-        return displayEvents;
-    };
-
-    const displayData = getDisplayData();
-
     const settings = {
         className: "overflow-hidden",
         centerMode: true,
@@ -106,9 +77,10 @@ export function MyCarousel(props: MyCarouselProps) {
     return (
         <div className="slider-container px-4 md:px-8" id="carousel">
             <TypedSlider {...settings}>
-                {displayData.map((doc) => (
-                    <div key={doc.id} className="h-64 outline-none px-2 md:px-4">
-                        <div className="transition-all duration-300 ease-in-out hover:scale-105 h-full w-full md:w-96">
+                {props.data.map((doc) => (
+                    <div key={doc.id} className={cn("outline-none px-2 md:px-4", !props.clickable && "h-64")}>
+                        {/* Eltérő képarányú eseményborítók is teljes egészükben láthatók. */}
+                        <div className={cn("transition-all duration-300 ease-in-out w-full", props.clickable ? "aspect-[1920/1005] md:w-[488px]" : "h-full md:w-96 hover:scale-105")}>
                             {props.clickable ? (
                                 <a href={`/esemenyek/${doc.id}`} className="block relative h-full w-full">
                                     {isMedia(doc.picture) ? (
@@ -116,8 +88,8 @@ export function MyCarousel(props: MyCarouselProps) {
                                             src={doc.picture.url ?? "/rajk_strucc_black.png"}
                                             alt={doc.picture.alt ?? "/rajk_strucc_black.png"}
                                             fill
-                                            sizes="(max-width: 768px) 100vw, 400px"
-                                            className="object-cover rounded-lg"
+                                            sizes="(max-width: 768px) 100vw, 488px"
+                                            className="object-contain rounded-lg"
                                             priority={false}
                                         />
                                     ) : null}

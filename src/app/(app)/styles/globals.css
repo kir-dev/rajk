@@ -96,6 +96,26 @@
     background-image: url('/lap_bezs.png');
 }
 
+/* Cikk-cakk szél: a textúrás elem maga nyúlik ki 70px-et és a clip-path vágja ki a csúcsokat,
+   így a cikk-cakk és a sáv háttere egy darab, nincs látható varrat. */
+.zigzag-top,
+.zigzag-bottom {
+    --zigzag-top: 0 0, 100% 0;
+    --zigzag-bottom: 100% 100%, 0 100%;
+    clip-path: polygon(var(--zigzag-top), var(--zigzag-bottom));
+}
+.zigzag-top {
+    --zigzag-top: 0 0, 16.667% 35px, 33.333% 17.5px, 50% 46.667px, 66.667% 11.667px, 83.333% 40.833px, 100% 23.333px;
+    margin-top: -70px;
+    padding-top: 70px;
+}
+.zigzag-bottom {
+    --zigzag-bottom: 100% 100%, 83.333% calc(100% - 35px), 66.667% calc(100% - 17.5px), 50% calc(100% - 46.667px),
+        33.333% calc(100% - 11.667px), 16.667% calc(100% - 40.833px), 0 calc(100% - 23.333px);
+    margin-bottom: -70px;
+    padding-bottom: 70px;
+}
+
 @keyframes countUp {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }

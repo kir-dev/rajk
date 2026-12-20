@@ -38,12 +38,12 @@ export default function Heller() {
     ];
 
     return (
-        <div className="flex flex-col items-center justify-center min-h-screen p-4 md:p-8 mb-20">
+        <div className="flex flex-col items-center justify-center p-4 md:p-8">
             <div className="mb-8 text-center">
                 <h2 className="text-4xl font-extrabold tracking-tight text-slate-900">Heller-díj</h2>
                 <div className="mx-auto mt-2 h-1 w-24 rounded-full bg-emerald-600" />
             </div>
-            <p className="px-6 md:px-30 text-center">A kollégiumban végzett kreatív munka elismerésének és elismertségének érdekében a Szakkollégium Heller Farkas-díjat alapított. A díj odaítélésének kritériuma, hogy a díjazott nyújtson a Szakkollégiumban érvényes mércék szerint kiemelkedő szakmai teljesítményt. A díj odaítéléséről az Szakmai Munka Tanácsa (SZMT) jelölése alapján a Kollégiumi Gyűlés határoz.</p>
+            <p className="px-6 md:px-30 text-center text-lg">A kollégiumban végzett kreatív munka elismerésének és elismertségének érdekében a Szakkollégium Heller Farkas-díjat alapított. A díj odaítélésének kritériuma, hogy a díjazott nyújtson a Szakkollégiumban érvényes mércék szerint kiemelkedő szakmai teljesítményt. A díj odaítéléséről az Szakmai Munka Tanácsa (SZMT) jelölése alapján a Kollégiumi Gyűlés határoz.</p>
             <div className="relative">
 
                 {/* Image with text overlay */}
@@ -56,7 +56,7 @@ export default function Heller() {
                     />*/}
 
                     {/* Text overlay positioned on the white box area */}
-                    <div className="flex items-center justify-center border-2 rounded-lg border-black bg-kek mt-5">
+                    <div className="flex items-center justify-center rounded-lg bg-kek mt-5">
                         <div className="p-4 rounded-md max-w-[100%] max-h-[40%]">
 
                             {loading ? (
@@ -77,7 +77,7 @@ export default function Heller() {
                                                     : 'N/A';
 
                                                 return (
-                                                    <div key={personIndex} className="text-black text-sm">
+                                                    <div key={personIndex} className="text-black">
                                                         <span className="font-medium">{memberName}</span>
                                                         <span className="text-gray-600 ml-1">
                                                             ({yearDisplay})
@@ -104,7 +104,7 @@ export default function Heller() {
                                 : 'N/A';
 
                             return (
-                                <div key={personIndex} className="text-black text-sm flex flex-row justify-between sm:justify-start items-center border-b border-gray-100 py-2 sm:border-none sm:py-0">
+                                <div key={personIndex} className="text-black flex flex-row justify-between sm:justify-start items-center border-b border-gray-100 py-2 sm:border-none sm:py-0">
                                     <span className="font-medium">{memberName}</span>
                                     <span className="text-gray-500 text-xs ml-2 bg-gray-100 px-2 py-0.5 rounded-full">
                                         {yearDisplay}
