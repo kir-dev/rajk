@@ -2534,12 +2534,12 @@
   resolved "https://registry.yarnpkg.com/@open-draft/until/-/until-2.1.0.tgz#0acf32f470af2ceaf47f095cdecd40d68666efda"
   integrity sha512-U69T3ItWHvLwGg5eJ0n3I62nWuE6ilHlmz7zM0npLBRvPRd7e6NYmg54vvRtP5mZG7kZqZCFVdsTWo7BPtBujg==
 
-"@payloadcms/db-postgres@3.96.0":
-  version "3.96.0"
-  resolved "https://registry.yarnpkg.com/@payloadcms/db-postgres/-/db-postgres-3.96.0.tgz#ad36e2f663b32f65ce6ffd69a51b7059bed170b6"
-  integrity sha512-/QrJvg8DAlX9Lj5KMylNaOn/l1XHRIH8QmP3duJxXIWORMVN2vnVzeh77vSbYYaTnJnseh3ZxAlB3Tlp8ySATg==
+"@payloadcms/db-postgres@3.97.0":
+  version "3.97.0"
+  resolved "https://registry.yarnpkg.com/@payloadcms/db-postgres/-/db-postgres-3.97.0.tgz#e418e7c39cb2f5dfabcfd7fd80c1cb4c56683ad1"
+  integrity sha512-ars/ks8ViVxS54Oo27hJiSygHWR/NIG/qwMYcTcpsinHaYAma0L8EdX8n4S8psII1lhBaOAwl1szVyCLe/ujlg==
   dependencies:
-    "@payloadcms/drizzle" "3.96.0"
+    "@payloadcms/drizzle" "3.97.0"
     "@types/pg" "8.20.0"
     console-table-printer "2.12.1"
     drizzle-kit "0.31.7"
@@ -2549,12 +2549,12 @@
     to-snake-case "1.0.0"
     uuid "13.0.2"
 
-"@payloadcms/db-vercel-postgres@3.96.0":
-  version "3.96.0"
-  resolved "https://registry.yarnpkg.com/@payloadcms/db-vercel-postgres/-/db-vercel-postgres-3.96.0.tgz#7c8b3e84a5b460f77c1a2b0033677aaac6c65ba1"
-  integrity sha512-rNoFBUbqIJHRgKf3tsSTBTeaoCaw7NY5jrRF2mmZrrOyFu7GN91L81B4dOGT97ACxJFF/+AQ1GFJ5ejhoYJ6EQ==
+"@payloadcms/db-vercel-postgres@3.97.0":
+  version "3.97.0"
+  resolved "https://registry.yarnpkg.com/@payloadcms/db-vercel-postgres/-/db-vercel-postgres-3.97.0.tgz#a26a3737fd8a03f60f11c372ae112083b3c2a211"
+  integrity sha512-5Lm5OjL3SH+EAIYHf5Psw/c9R2a3AU2B4O5ZVPFZE0y7XHVt85UzmvG/uE6v3bdDQqCBFAVLRNN3j1A3+H23DQ==
   dependencies:
-    "@payloadcms/drizzle" "3.96.0"
+    "@payloadcms/drizzle" "3.97.0"
     "@vercel/postgres" "^0.10.0"
     console-table-printer "2.12.1"
     drizzle-kit "0.31.7"
@@ -2564,10 +2564,10 @@
     to-snake-case "1.0.0"
     uuid "13.0.2"
 
-"@payloadcms/drizzle@3.96.0":
-  version "3.96.0"
-  resolved "https://registry.yarnpkg.com/@payloadcms/drizzle/-/drizzle-3.96.0.tgz#e4f14c17a4397d2d4cd5a977efc90857def63522"
-  integrity sha512-2ioXumDSF6wgcUB8e6JY4yc2XpNfn+P5cV0slmh9YgH5kL3TGhlY/K0kYhSx/A8fLpjbs1hkImwYAF3NA/D3tw==
+"@payloadcms/drizzle@3.97.0":
+  version "3.97.0"
+  resolved "https://registry.yarnpkg.com/@payloadcms/drizzle/-/drizzle-3.97.0.tgz#e65c11654deb9fa840977bbdbb44f092aa70468b"
+  integrity sha512-SRZ3YFBsH7hUUB/uTRSUiNBhbdA+KGQigctvRBtt1Bqbk9lt8vB83JRc54mAW8A+G0gyylnVE4bnAcsZIBcrQQ==
   dependencies:
     console-table-printer "2.12.1"
     dequal "2.0.3"
@@ -2576,34 +2576,34 @@
     to-snake-case "1.0.0"
     uuid "13.0.2"
 
-"@payloadcms/email-nodemailer@3.96.0":
-  version "3.96.0"
-  resolved "https://registry.yarnpkg.com/@payloadcms/email-nodemailer/-/email-nodemailer-3.96.0.tgz#80fdd70ecfd570dfca1418bd16facf0deeb023cb"
-  integrity sha512-JU9MuDoL3/QLxYJxz06aH0BFEC2I5asu+5Vl485bgGfeQHNWjeG1wy8QlGKhzJj0ht+D4iB7uT2t34IqLn8TzA==
+"@payloadcms/email-nodemailer@3.97.0":
+  version "3.97.0"
+  resolved "https://registry.yarnpkg.com/@payloadcms/email-nodemailer/-/email-nodemailer-3.97.0.tgz#4f24739382ddabacb5cacd14e15dbdbaac4fa4b5"
+  integrity sha512-2PbYgHXYu3NftyudYVZl04UO78EaqOIfY9NGHxspB8ennbazQahZAKdE2tljGzqAEz6l+LacGWGKxGjDLf6vjA==
   dependencies:
     nodemailer "^10.1.1"
 
-"@payloadcms/graphql@3.96.0":
-  version "3.96.0"
-  resolved "https://registry.yarnpkg.com/@payloadcms/graphql/-/graphql-3.96.0.tgz#6d51b6de86addf2b0a8926ba78be74da9b749c3a"
-  integrity sha512-hPrFz0GLjLnUM/6xFEX0RK3JC3k0a+L11vKHj4QP6njUUYinrOrkpY6o3nyExknnvCmFuAMlTjVZpWuVaPVEgw==
+"@payloadcms/graphql@3.97.0":
+  version "3.97.0"
+  resolved "https://registry.yarnpkg.com/@payloadcms/graphql/-/graphql-3.97.0.tgz#a423825922bd8358fe932247b690e04b391bf603"
+  integrity sha512-38jioyWea1ZYgS3NIJBZC0ebTryNAnXjZkm5f1P70VQNzpLLFVs0CW5OUK/fVYnOYX4lIOhXLCr3Rb+zzcl4EQ==
   dependencies:
     graphql-scalars "1.22.2"
     pluralize "8.0.0"
     ts-essentials "10.0.3"
     tsx "4.23.15"
 
-"@payloadcms/next@3.96.0":
-  version "3.96.0"
-  resolved "https://registry.yarnpkg.com/@payloadcms/next/-/next-3.96.0.tgz#1bdc0c5d2fd422d428e1fa75885a4435843edd1e"
-  integrity sha512-SHIgwJaCgwr/cXhId3ThcxnA9OEwKThHodly40hsj8hyFrS3Qj+ewU54JJmZSwcuhyDuZIQgk74gPLcG567H7A==
+"@payloadcms/next@3.97.0":
+  version "3.97.0"
+  resolved "https://registry.yarnpkg.com/@payloadcms/next/-/next-3.97.0.tgz#04cd2584a748a7c4806fb09bb216fe5f8802b469"
+  integrity sha512-nOM887+guWHXLke05nygrhedGZnuSjk6abZHid5zwHkHUAlCNz7tu+dZyofo35O5H1GGWMcZzCb3C7Q0QyIwWw==
   dependencies:
     "@dnd-kit/core" "6.3.1"
     "@dnd-kit/modifiers" "9.0.0"
     "@dnd-kit/sortable" "10.0.0"
-    "@payloadcms/graphql" "3.96.0"
-    "@payloadcms/translations" "3.96.0"
-    "@payloadcms/ui" "3.96.0"
+    "@payloadcms/graphql" "3.97.0"
+    "@payloadcms/translations" "3.97.0"
+    "@payloadcms/ui" "3.97.0"
     busboy "^1.6.0"
     dequal "2.0.3"
     file-type "21.3.4"
@@ -2615,43 +2615,43 @@
     sass "1.77.4"
     uuid "13.0.2"
 
-"@payloadcms/payload-cloud@3.96.0":
-  version "3.96.0"
-  resolved "https://registry.yarnpkg.com/@payloadcms/payload-cloud/-/payload-cloud-3.96.0.tgz#8ce64012f0362395f4cdecf0d1a88fd843e6a266"
-  integrity sha512-mUY4xARs2I+EI6UDaeKN9Mx2P6Xw5Yft0yF9ylByJImQENccF98eaXN9/2l0l5qvfhl3S1hSkCOR2pNqPgb3Ig==
+"@payloadcms/payload-cloud@3.97.0":
+  version "3.97.0"
+  resolved "https://registry.yarnpkg.com/@payloadcms/payload-cloud/-/payload-cloud-3.97.0.tgz#1e2734580d751a5323baf0b380a7de33643bd15d"
+  integrity sha512-oiJ9w8CoVtf9O1wi1PppYcdpCI6QXo4RF4PdewzZ67nKQ+ZAFzvHQeXb7RYm/YiGz7fgfjdhWvRK5foHC05UHw==
   dependencies:
     "@aws-sdk/client-cognito-identity" "^3.614.0"
     "@aws-sdk/client-s3" "^3.614.0"
     "@aws-sdk/credential-providers" "^3.614.0"
     "@aws-sdk/lib-storage" "^3.614.0"
-    "@payloadcms/email-nodemailer" "3.96.0"
+    "@payloadcms/email-nodemailer" "3.97.0"
     amazon-cognito-identity-js "^6.1.2"
     nodemailer "^10.1.1"
 
-"@payloadcms/plugin-cloud-storage@3.96.0":
-  version "3.96.0"
-  resolved "https://registry.yarnpkg.com/@payloadcms/plugin-cloud-storage/-/plugin-cloud-storage-3.96.0.tgz#10114397154468fa619a85cc145c9ae9812c1dc2"
-  integrity sha512-G3D17gyQZpmvA7RrFg6gKch8oJKhoRImDPmV3ZSbqbwGy17S4jVo+mYF4fSGXQcEq80TN3mNKHYm+XznMzGvjA==
+"@payloadcms/plugin-cloud-storage@3.97.0":
+  version "3.97.0"
+  resolved "https://registry.yarnpkg.com/@payloadcms/plugin-cloud-storage/-/plugin-cloud-storage-3.97.0.tgz#1cd580b4956b8f30e5f9f814298f00fad106f201"
+  integrity sha512-PPtwkdvkQCfOk+BFppQF5I45xsf5hMtReeYH64XUF7/Z8afUMBSu4ZLEWr6RD0z1yNri0tNmQ6WJ1nyjOk+few==
   dependencies:
-    "@payloadcms/ui" "3.96.0"
+    "@payloadcms/ui" "3.97.0"
     find-node-modules "^2.1.3"
     range-parser "^1.2.1"
 
-"@payloadcms/plugin-stripe@3.96.0":
-  version "3.96.0"
-  resolved "https://registry.yarnpkg.com/@payloadcms/plugin-stripe/-/plugin-stripe-3.96.0.tgz#5cbce369869043c6b6cc883a13dd9f1b4bdfe807"
-  integrity sha512-wuQB9oZvibCEUFjsE36pihUmxzeVAMhURkWuFwE8lmS3xctj5GWUVRYJQk85EVnumrvhENq9fwKAG41H8+KV0Q==
+"@payloadcms/plugin-stripe@3.97.0":
+  version "3.97.0"
+  resolved "https://registry.yarnpkg.com/@payloadcms/plugin-stripe/-/plugin-stripe-3.97.0.tgz#906eba736b14d2b3ad25b39b6570d24e8ec6e0aa"
+  integrity sha512-Y2iUkDs53gqOvaMofPfsKza9kxYRmOcDtyuCk1/XhBKiIplYr0d+JQjWQT/PHzGYK3AMajE3DcdnCw1ecwdRHA==
   dependencies:
-    "@payloadcms/translations" "3.96.0"
-    "@payloadcms/ui" "3.96.0"
+    "@payloadcms/translations" "3.97.0"
+    "@payloadcms/ui" "3.97.0"
     lodash.get "^4.4.2"
     stripe "^10.2.0"
     uuid "13.0.2"
 
-"@payloadcms/richtext-lexical@3.96.0":
-  version "3.96.0"
-  resolved "https://registry.yarnpkg.com/@payloadcms/richtext-lexical/-/richtext-lexical-3.96.0.tgz#184b725fd5e6b0e98ac9770ef81b661fc7698ea7"
-  integrity sha512-cK2D2A2r2WWMfhmJfiKiWMGjfpUYdj6UcNs0mHSzg9CMnNCsOAuiqkNITivk6K6OZI7XW5941AFcQO9XGgOvXg==
+"@payloadcms/richtext-lexical@3.97.0":
+  version "3.97.0"
+  resolved "https://registry.yarnpkg.com/@payloadcms/richtext-lexical/-/richtext-lexical-3.97.0.tgz#7f7a7645b24d55f0962a93ea23daf5c850ab6754"
+  integrity sha512-t1garHsN7qNzRqLtPB9MkvSL4kD5uTT+giSP6X6G9MC3LfjQG1s3MPayax8xOu+ZDcd5oADH+ybgM1caqxZ2BQ==
   dependencies:
     "@lexical/clipboard" "0.50.0"
     "@lexical/headless" "0.50.0"
@@ -2664,8 +2664,8 @@
     "@lexical/selection" "0.50.0"
     "@lexical/table" "0.50.0"
     "@lexical/utils" "0.50.0"
-    "@payloadcms/translations" "3.96.0"
-    "@payloadcms/ui" "3.96.0"
+    "@payloadcms/translations" "3.97.0"
+    "@payloadcms/ui" "3.97.0"
     acorn "8.16.0"
     csstype "3.1.3"
     dequal "2.0.3"
@@ -2680,15 +2680,15 @@
     ts-essentials "10.0.3"
     uuid "13.0.2"
 
-"@payloadcms/storage-s3@3.96.0":
-  version "3.96.0"
-  resolved "https://registry.yarnpkg.com/@payloadcms/storage-s3/-/storage-s3-3.96.0.tgz#2026135b70bf46db0a01384cb858668c40b6ff6b"
-  integrity sha512-R+4XShUp3WPrW9Du5f8mUDzwbY+6xRelnhx8YUuKGAPWxADGPlMWwTwpgWg8TGKj/iDclafAn/xNs8NeeFinow==
+"@payloadcms/storage-s3@3.97.0":
+  version "3.97.0"
+  resolved "https://registry.yarnpkg.com/@payloadcms/storage-s3/-/storage-s3-3.97.0.tgz#e39d6b8b503d24edc9ca7a0fc995d06cbc7c4035"
+  integrity sha512-wPxd/SyUzfAwKpFrQBBlKZpRApbqrNLVPtyayOuMYdNFuvvjRpqq/lUXCtozmcarDBg4G4HzwGnvWGqqSTgadQ==
   dependencies:
     "@aws-sdk/client-s3" "^3.614.0"
     "@aws-sdk/lib-storage" "^3.614.0"
     "@aws-sdk/s3-request-presigner" "^3.614.0"
-    "@payloadcms/plugin-cloud-storage" "3.96.0"
+    "@payloadcms/plugin-cloud-storage" "3.97.0"
 
 "@payloadcms/translations@3.0.0-beta.117":
   version "3.0.0-beta.117"
@@ -2697,17 +2697,17 @@
   dependencies:
     date-fns "3.3.1"
 
-"@payloadcms/translations@3.96.0":
-  version "3.96.0"
-  resolved "https://registry.yarnpkg.com/@payloadcms/translations/-/translations-3.96.0.tgz#1a83f8250138289b800f4941001f6602263ceed5"
-  integrity sha512-cPEVJMWX9/X7Zkbcal3HfsK/eTjYJ+dhPM2H5kd9kRTjsbkB4syOVAb12T/lWK+5zCg5Kl3XZFhJYNd3dffNxQ==
+"@payloadcms/translations@3.97.0":
+  version "3.97.0"
+  resolved "https://registry.yarnpkg.com/@payloadcms/translations/-/translations-3.97.0.tgz#6d9fe5119f19f64d5d9156d4b750745adcfe95e6"
+  integrity sha512-vt2/z03cKDynJ27uYRWr/drbEGMONgAwVV+owFjD+GGErpBWduti6bAHPzuIxRUg6CoBsf9E6r87YKhDcPmjOA==
   dependencies:
     date-fns "4.1.0"
 
-"@payloadcms/ui@3.96.0":
-  version "3.96.0"
-  resolved "https://registry.yarnpkg.com/@payloadcms/ui/-/ui-3.96.0.tgz#3581cd5d135bcf07b7dd59ce95efc2845ec88ebc"
-  integrity sha512-87fJT3we9iei77cmn/vxUILY0XoZ53Jy5E9g7j1gM1smaTw7B4qjcE2pnLu4gDBlX5xDMbYFb4z36HiRpnsfDQ==
+"@payloadcms/ui@3.97.0":
+  version "3.97.0"
+  resolved "https://registry.yarnpkg.com/@payloadcms/ui/-/ui-3.97.0.tgz#dace47cce73287fc4b304c66f9aab2bc1a03fc51"
+  integrity sha512-vePhpQA+eqR2DSBu8UwZr3m4IiHqUBRVVObeXdCCwo0jWOrB4WQZIakakqXNYlbvA+mzujrORI2hjLuVWu0rgA==
   dependencies:
     "@date-fns/tz" "1.2.0"
     "@dnd-kit/core" "6.3.1"
@@ -2717,7 +2717,7 @@
     "@faceless-ui/scroll-info" "2.0.0"
     "@faceless-ui/window-info" "3.0.1"
     "@monaco-editor/react" "4.7.0"
-    "@payloadcms/translations" "3.96.0"
+    "@payloadcms/translations" "3.97.0"
     "@swc/helpers" ">=0.5.17"
     date-fns "4.1.0"
     dequal "2.0.3"
@@ -7693,13 +7693,13 @@ payload-plugin-import-export@^3.0.20:
   dependencies:
     papaparse "^5.5.3"
 
-payload@3.96.0:
-  version "3.96.0"
-  resolved "https://registry.yarnpkg.com/payload/-/payload-3.96.0.tgz#3a0844ef119c234afbf7086b37704e65e6d1f0f5"
-  integrity sha512-4oPfCP8FodXYVbvsk0M2szmYLnt7W6GpjtKYyfLIhWsf2Laj057Xk24yXvc1r2mzhUXhOzTy8E03pWp/FAHJVQ==
+payload@3.97.0:
+  version "3.97.0"
+  resolved "https://registry.yarnpkg.com/payload/-/payload-3.97.0.tgz#42733322229d64b55c939223b5996acb11cc31eb"
+  integrity sha512-v0KMyuaEOv5Dt4QnM37APVSJHFgSFPoRcd5IFF0f7FFzG8hz+3Wq75I5gjKQgXPZ0fzQEMNeyVLcW6PDEq9arg==
   dependencies:
     "@next/env" "^15.1.5"
-    "@payloadcms/translations" "3.96.0"
+    "@payloadcms/translations" "3.97.0"
     "@types/busboy" "1.5.4"
     ajv "8.18.0"
     busboy "^1.6.0"
